@@ -1,6 +1,6 @@
 ---
 name: write-skill
-description: Create a new skill following the project's skill conventions — correct frontmatter, SKILL.md structure, flat directory layout, and the README/CHANGELOG updates a new skill requires. Use when the user wants to add a new skill, says "write a skill for X", or needs to capture a repeatable workflow as a reusable skill. Do NOT use for one-time operations, project-specific scripts, or workflows already covered by an existing skill.
+description: Create a new skill for the workflow-skills plugin, following this repository's conventions — correct frontmatter, SKILL.md structure, flat directory layout, and the README/CHANGELOG updates a new skill requires. Use when the user wants to add a new skill, says "write a skill for X", or needs to capture a repeatable workflow as a reusable skill. Do NOT use for one-time operations, project-specific scripts, or workflows already covered by an existing skill.
 ---
 
 ## When to create a skill
@@ -102,6 +102,7 @@ would I know exactly when to use this skill and when not to?" If no, rewrite.
 - [ ] Directory created at `skills/[skill-name]/` (flat — no category folder)
 - [ ] `README.md` skill list updated
 - [ ] `CHANGELOG.md` entry added under `[Unreleased]`
+- [ ] Before/after runs in `examples/` show the skill changes what the agent does (`examples/run.sh`); without that it does not ship (`AGENTS.md`)
 
 ## Related
 

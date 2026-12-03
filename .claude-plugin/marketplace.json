@@ -8,7 +8,7 @@
     {
       "name": "workflow-skills",
       "description": "Methodology skills for Claude Code: planning, design, TDD, debugging, review, handoff",
-      "version": "1.0.2",
+      "version": "2.0.0",
       "source": "./",
       "author": {
         "name": "René Wörndl"

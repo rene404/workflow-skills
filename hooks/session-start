@@ -87,7 +87,7 @@ fi
 if [ -z "${body:-}" ]; then
     body="Pick the smallest set of skills that satisfies the request before starting any non-trivial task. A single skill is enough for most asks.
 
-Available skills: /plan, /tdd, /review, /security-review, /diagnose, /design, /clarify-requirements, /harden-plan, /new-feature, /handoff, /zoom-out, /devops, /write-skill. Claude Code namespaces plugin skills: these are /workflow-skills:plan, /workflow-skills:tdd, and so on.
+Available skills: /plan, /tdd, /review, /security-review, /diagnose, /design, /clarify-requirements, /harden-plan, /new-feature, /handoff, /zoom-out, /devops. Claude Code namespaces plugin skills: these are /workflow-skills:plan, /workflow-skills:tdd, and so on.
 
 For a larger feature, chain: /clarify-requirements -> /design (if architectural) -> /harden-plan (if domain terms are at stake) -> /plan -> /tdd per task -> /review. /new-feature orchestrates this end-to-end from one entry point.
 
