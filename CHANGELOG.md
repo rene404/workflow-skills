@@ -6,6 +6,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 
 ## [Unreleased]
 
+## [1.0.2] — 2026-12-03
+
 ### Fixed
 
 - **The hook did nothing on Windows with Git's default settings.** Git for Windows
