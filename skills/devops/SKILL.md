@@ -35,7 +35,7 @@ docker compose logs --tail=50  # check for startup errors
 
 **Done when:** all services reach healthy/running state with no errors in logs.
 
-**Rollback:** `git checkout -- docker-compose.yml` and `docker compose up -d`.
+**Rollback:** revert the change (`git revert <commit>` once it is committed; ask before discarding uncommitted edits — they may be someone's work), then `docker compose up -d`.
 
 ---
 
@@ -96,7 +96,7 @@ The same four failure modes appear on every CI provider; only the syntax changes
 - [ ] Rollback steps are defined and tested before starting
 
 **Rollback decision:**
-- Rollback code: always fast, always safe.
+- Rollback code: usually the fast path, but only safe if the new code has not yet written data the old code cannot read.
 - Rollback migration: only if the downgrade is data-safe (no destructive column drops yet).
 
 ---

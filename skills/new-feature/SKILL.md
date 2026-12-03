@@ -52,7 +52,7 @@ Use when the feature introduces new domain terms, changes existing ones, or the 
 - Break the feature into ordered, vertical, bite-sized tasks.
 - Every task has exact file paths, commands, and a done-when condition.
 - Include migration tasks for schema changes.
-- Include test tasks for every behaviour change.
+- Every behaviour-changing task carries its own test. No separate "write the tests" task: that is a horizontal slice.
 
 **Gate:** User has approved the plan. → Proceed to Phase 4.
 

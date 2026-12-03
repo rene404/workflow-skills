@@ -51,7 +51,7 @@ Before declaring a slice done:
 1. Run the full test suite fresh, using the project's documented command (host or container — match how the project actually runs it).
 2. All tests pass.
 3. No tests were skipped or suppressed.
-4. Commit the slice.
+4. The slice is ready to commit. Commit it only if the user or project has authorised it; otherwise say it is ready.
 
 ## Related
 
