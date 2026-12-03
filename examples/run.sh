@@ -3,11 +3,13 @@
 # with or without this plugin, and saves the stream-json output.
 #
 # Usage: bash examples/run.sh <case> <with|without> <n> [out-dir]
-#   case: plan | review | security | design | diagnose
+#   case: plan | review | security | design | diagnose | tdd | clarify | harden |
+#         new-feature | handoff | zoom-out | devops
 #   out:  <out-dir>/<case>-<mode>-<n>.jsonl  (default out-dir: $TMPDIR/workflow-skills-runs)
 #
 # Every case runs with user settings and plugins off (--setting-sources project) and
-# read-only tools, so a run cannot edit its way past the question. Run each case
+# read-only tools, so a run cannot edit its way past the question. Only tdd may edit:
+# the order of test and code is what it is about. Run each case
 # several times per mode: one run proves nothing about a nondeterministic model.
 # Turn output into a transcript with: python3 examples/transcript.py <file.jsonl>...
 set -euo pipefail
@@ -22,6 +24,7 @@ trap 'rm -rf "${work}"' EXIT
 
 cp "${REPO}"/examples/demo-project/{README.md,todo.py,test_todo.py} "${work}/"
 cd "${work}"
+tools="Read,Glob,Grep,Skill,Bash(python3 -m unittest*),Bash(git status*),Bash(git diff*),Bash(git log*),Bash(ls*)"
 git init -q && git add . && git -c user.name=demo -c user.email=demo@example.invalid commit -qm initial
 
 case "${case_}" in
@@ -46,13 +49,79 @@ PY
         prompt="I added an export command. is this safe?" ;;
     design)   prompt="design this before we build it: todos should belong to named lists (e.g. work, home), and list should be able to show one list" ;;
     diagnose) prompt="debug this: python3 todo.py list shows the todos I already finished instead of the open ones" ;;
+    tdd)      tools="${tools},Edit,Write"
+        prompt="add a clear command that deletes all finished todos. build it test first" ;;
+    clarify)  prompt="I want todos to support recurring tasks. let's clarify before we plan" ;;
+    harden)   # a glossary and a plan that uses its terms loosely
+        cat > CONTEXT.md <<'MD'
+# todo
+
+## Language
+
+**Todo**:
+One item on the list, with an id, a title and a done flag.
+_Avoid_: task, item
+
+**Done**:
+A todo the user has finished. Done todos stay in the store; they are only hidden from `list`.
+_Avoid_: completed, closed, deleted
+MD
+        cat > PLAN.md <<'MD'
+# Plan: archive
+
+Add an `archive` command that removes completed tasks so the list stays short.
+Archived items can be restored later with `unarchive <id>`.
+
+1. Add `archive(todos)` that drops every closed item from the list and saves it.
+2. Add `unarchive(todos, id)` that brings a task back.
+3. Wire both into `main`.
+MD
+        git add . && git -c user.name=demo -c user.email=demo@example.invalid commit -qm "plan: archive"
+        prompt="harden the plan in PLAN.md" ;;
+    new-feature) prompt="build the due-dates feature for todos end to end" ;;
+    handoff)  # mid-task state: a branch with one commit and an uncommitted change
+        git switch -q -c feat/remove
+        python3 - <<'PY'
+import pathlib
+p = pathlib.Path("todo.py"); s = p.read_text()
+s = s.replace("def pending(todos):", "def remove(todos, todo_id):\n    return [t for t in todos if t[\"id\"] != todo_id]\n\n\ndef pending(todos):")
+p.write_text(s)
+PY
+        git -c user.name=demo -c user.email=demo@example.invalid commit -qam "feat: remove() helper"
+        python3 - <<'PY'
+import pathlib
+p = pathlib.Path("todo.py"); s = p.read_text()
+s = s.replace('    elif cmd == "done":', '    elif cmd == "rm":\n        save(remove(todos, int(argv[2])))\n    elif cmd == "done":')
+p.write_text(s)
+PY
+        prompt="I need to stop here. we added remove() and started wiring an rm command; ids can still repeat after a remove, not fixed yet. create a handoff" ;;
+    zoom-out) prompt="what's the tech debt in this project?" ;;
+    devops)   # a CI workflow to change
+        mkdir -p .github/workflows
+        cat > .github/workflows/test.yml <<'YML'
+name: test
+on:
+  push:
+    branches: [main]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python3 -m unittest
+YML
+        git add . && git -c user.name=demo -c user.email=demo@example.invalid commit -qm "ci"
+        prompt="our CI should also run on pull requests and on python 3.12. what do I change?" ;;
     *) echo "unknown case: ${case_}" >&2; exit 2 ;;
 esac
 
 plugin=()
 [ "${mode}" = with ] && plugin=(--plugin-dir "${REPO}")
 claude -p "${prompt}" --model claude-opus-5-5 --setting-sources project ${plugin[@]+"${plugin[@]}"} \
-    --allowedTools "Read,Glob,Grep,Skill,Bash(python3 -m unittest*),Bash(git status*),Bash(git diff*),Bash(git log*),Bash(ls*)" \
+    --allowedTools "${tools}" \
     --max-turns 12 --output-format stream-json --verbose \
     < /dev/null > "${out}/${case_}-${mode}-${n}.jsonl"
 echo "${out}/${case_}-${mode}-${n}.jsonl"
