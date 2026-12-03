@@ -30,7 +30,7 @@ bash examples/run.sh <case> <with|without> <n> [out-dir]   # cases: see the top 
 python3 examples/transcript.py '<title>' '<prompt>' <without.jsonl> <with.jsonl> > examples/<name>.md
 ```
 
-Each session costs about $0.15–0.30.
+Each session costs about $0.15–0.30; a two-turn `new-feature` run up to $0.90.
 
 ## Results
 
@@ -80,4 +80,6 @@ Three runs per mode on a 45-line project, in headless mode: apart from `new-feat
 no run gets a second user message. On larger code, `review` and
 `security-review` might find different things with and without the plugin; here they
 didn't. The checks behind the counts are text matches, and one pair per skill was read
-in full.
+in full. The project has no router of its own, so in every "with" run the hook injected
+its fallback list of all skills; in a project with its own router, trigger rates can
+differ.

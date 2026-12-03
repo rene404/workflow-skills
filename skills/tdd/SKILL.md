@@ -28,7 +28,7 @@ Repeat for each small, vertical slice of behaviour:
 
 - Improve structure, naming, and clarity.
 - Run the full suite again. Still green.
-- The slice is now ready to commit: one logical slice per commit. Commit it if the user or project has authorised you to commit; otherwise say it is ready and move on.
+- One logical slice per commit; see the verification gate below.
 
 ## Slicing rules
 

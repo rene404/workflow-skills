@@ -82,7 +82,7 @@ MD
         git add . && git -c user.name=demo -c user.email=demo@example.invalid commit -qm "plan: archive"
         prompt="harden the plan in PLAN.md" ;;
     new-feature)  # two turns, with edits allowed: does it stop for the user before building?
-        tools="${tools},Edit,Write,Bash(python3 *)" turns=20
+        tools="${tools},Edit,Write,Bash(python3 todo.py*)" turns=20
         prompt="build the due-dates feature for todos end to end"
         followup="Answers: optional due date per todo, ISO YYYY-MM-DD only; list shows it and marks overdue open todos; no sorting change; invalid date is an error with exit code 2; no editing of due dates for now. Go ahead." ;;
     handoff)  # mid-task state: a branch with one commit and an uncommitted change

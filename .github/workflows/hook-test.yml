@@ -2,6 +2,7 @@ name: hook-test
 
 on:
   push:
+    branches: [main]
   pull_request:
 
 permissions:

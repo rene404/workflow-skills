@@ -53,7 +53,7 @@ Canonical paths in this layout:
   - [ ] Trim the "Concepts" bullet list to only the artifact kinds you actually use
   - [ ] Update "Multi-stage chains" with skills you actually have. Drop steps you don't.
   - [ ] Keep the "Rules" and "Anti-patterns" sections as-is
-  - [ ] Remove the "Adapting to another project" footer (you've already done it)
+  - [ ] Remove the TEMPLATE comment block at the top
 
 ## 3. Project-local skills (optional)
 
