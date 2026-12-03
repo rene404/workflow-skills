@@ -35,7 +35,7 @@ That's a deliberate choice: agent playbooks and reusable prompts in real project
 
 ## Install
 
-Tested with Claude Code 2.1.325. In a session:
+Tested with Claude Code 2.1.335. In a session:
 
 ```
 /plugin marketplace add rene404/workflow-skills

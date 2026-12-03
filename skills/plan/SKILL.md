@@ -3,6 +3,11 @@ name: plan
 description: Write a detailed, bite-sized implementation plan before touching any code. Each task takes 2–5 minutes and has exact file paths, commands, and expected outcomes — no placeholders. Use when the user asks to plan a feature, says "before we start", wants a roadmap, or the task is complex enough that jumping straight to code would be risky. Do NOT write code while planning — present the plan first and wait for approval.
 ---
 
+## Philosophy
+
+A plan is cheap to change; code is not. Every vague step in a plan becomes a guess
+during implementation.
+
 ## Output format
 
 Produce a numbered checklist. Each task must have:
@@ -54,6 +59,12 @@ No "TBD", no "as needed", no vague descriptions. If you can't write a specific f
 - [ ] Schema changes have a migration task
 - [ ] Every behaviour-changing task names the test that covers it
 - [ ] No task is vague or deferred with "TBD"
+
+## Anti-patterns
+
+- Layer-by-layer plans ("all functions, then the CLI, then the tests"): nothing works until the last task.
+- A verification step like "run the tests" with no exact command and no expected result.
+- Starting the first task before the user approved the plan, even a "trivial" one.
 
 ## Related
 

@@ -29,7 +29,7 @@ This file is the source of truth for agent work in this repository.
 1. Use the `/write-skill` skill. It is a project skill of this repo (`.claude/skills/write-skill/`), not shipped with the plugin.
 2. Frontmatter must include:
    - `name` — kebab-case, matches the folder name
-   - `description` — one paragraph. The first sentence is what the agent sees during skill selection. Include concrete trigger phrases the user might say. Include "Do NOT use for X" if there's a close alternative.
+   - `description` — one paragraph; it is what the agent reads when selecting a skill. Open with a concrete action or the trigger itself, not an abstract category ("Methodology for…"): the two skills that opened that way did not trigger until rewritten. Include concrete trigger phrases the user might say. Include "Do NOT use for X" if there's a close alternative.
 3. Body sections (order matters for readability):
    - A one-line philosophy or purpose statement — why this procedure exists
    - The actual methodology / procedure (numbered phases or steps)

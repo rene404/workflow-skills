@@ -93,7 +93,16 @@ make_router "${tmpl}/.claude/skills/using-template" using-template "ROUTES-TEMPL
 ctx=$(run_hook "${tmpl}" CLAUDE_PLUGIN_ROOT=x | get_context)
 expect_not_contains "using-template is never injected" "${ctx}" "ROUTES-TEMPLATE"
 
-# --- 3. M4: session started in a subdirectory -------------------------------
+# Two routers side by side: the first one wins, and the context says so.
+two="${TMP}/two"
+make_router "${two}/.claude/skills/using-a" using-a "ROUTES-A"
+make_router "${two}/.claude/skills/using-b" using-b "ROUTES-B"
+ctx=$(run_hook "${two}" CLAUDE_PLUGIN_ROOT=x | get_context)
+expect_contains "two routers: the first is injected" "${ctx}" "ROUTES-A"
+expect_contains "two routers: the context names the ignored one" "${ctx}" ".claude/skills/using-b/SKILL.md"
+expect_not_contains "one router: no warning" "$(run_hook "${proj}" CLAUDE_PLUGIN_ROOT=x | get_context)" "ignored"
+
+# --- 3. Session started in a subdirectory -------------------------------
 # Claude Code sets CLAUDE_PROJECT_DIR to the directory the session started in,
 # which may be a subdirectory. Like Claude Code's own skill discovery, the hook
 # walks up to the git root.
@@ -121,7 +130,7 @@ mkdir -p "${outer}/sub"
 ctx=$(run_hook "${outer}/sub" CLAUDE_PLUGIN_ROOT=x CLAUDE_PROJECT_DIR="${outer}/sub" | get_context)
 expect_not_contains "no git: does not walk above the start dir" "${ctx}" "ROUTES-OUTER"
 
-# --- 4. M3: JSON escaping ---------------------------------------------------
+# --- 4. JSON escaping -------------------------------------------------------
 ctrl="${TMP}/ctrl"
 body=$(printf 'tab\there form\fend bell\aend esc\033end quote" back\\slash Umlaut äöü emoji ✓')
 make_router "${ctrl}/.claude/skills/using-c" using-c "${body}"

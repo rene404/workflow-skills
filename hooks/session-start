@@ -52,8 +52,11 @@ start_dir=$(cd "${start_dir}" 2>/dev/null && pwd -P || printf '%s' "${PWD}")
 stop_dir=$(git -C "${start_dir}" rev-parse --show-toplevel 2>/dev/null || true)
 stop_dir="${stop_dir:-$start_dir}"
 
-# Locate a project-local router, ignoring the plugin's own template.
+# Locate a project-local router, ignoring the plugin's own template. If one
+# directory holds several, the first wins and the rest are named in the context,
+# so a stray second router does not go unnoticed.
 project_router=""
+ignored=""
 project_dir="${start_dir}"
 while :; do
     for candidate in \
@@ -64,9 +67,13 @@ while :; do
         case "${candidate}" in
             */using-template/SKILL.md) continue ;;
         esac
-        project_router="${candidate}"
-        break 2
+        if [ -z "${project_router}" ]; then
+            project_router="${candidate}"
+        else
+            ignored="${ignored}, \`${candidate#"${project_dir}"/}\`"
+        fi
     done
+    [ -n "${project_router}" ] && break
     [ "${project_dir}" = "${stop_dir}" ] && break
     [ "${project_dir}" = "/" ] && break
     project_dir=$(dirname "${project_dir}")
@@ -76,7 +83,7 @@ if [ -n "${project_router}" ]; then
     router_content=$(cat "${project_router}" 2>/dev/null || true)
     if [ -n "${router_content}" ]; then
         router_rel="${project_router#"${project_dir}"/}"
-        body="This project has its own workflow router at \`${router_rel}\`. Follow its routing table to pick the smallest combination of skill / agent playbook / reusable prompt / scoped instruction for the request.
+        body="This project has its own workflow router at \`${router_rel}\`. Follow its routing table to pick the smallest combination of skill / agent playbook / reusable prompt / scoped instruction for the request.${ignored:+ Other routers in the same directory were ignored: ${ignored#, }. Tell the user if they look like they should be merged or removed.}
 
 ---
 

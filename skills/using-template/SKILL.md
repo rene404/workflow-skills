@@ -27,8 +27,7 @@ To use in a project:
 6. Update "Multi-stage chains" with whatever skills you actually have
    in the project (which may include skills from this plugin AND skills
    you've added locally).
-7. Optional: remove this comment block and the "Adapting to another
-   project" footer.
+7. Optional: remove this comment block.
 ====================================================================
 -->
 

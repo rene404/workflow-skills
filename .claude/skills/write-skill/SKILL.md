@@ -35,10 +35,14 @@ Rules:
 - Must include explicit "Use when..." trigger phrases.
 - Must include "Do NOT use when..." anti-triggers if ambiguity exists.
 - Be specific — vague descriptions cause incorrect activation.
+- Open with a concrete action or the trigger itself ("Write a … plan before touching
+  any code", "Use before changing a CI workflow…"), never an abstract category
+  ("Methodology for…", "Full workflow orchestrating…"). Both skills that opened that
+  way did not trigger until the opening was rewritten (CHANGELOG 2.0.1, 2.0.2).
 
 Template:
 ```
-[What the skill does in one sentence]. Use when [explicit triggers]. Do NOT use when [anti-triggers].
+[Concrete action, or "Use when/before …"]. [What it produces]. Use when [explicit trigger phrases]. Do NOT use when [anti-triggers].
 ```
 
 ### 3. Write SKILL.md
@@ -93,6 +97,7 @@ would I know exactly when to use this skill and when not to?" If no, rewrite.
 ## Checklist
 
 - [ ] Name is kebab-case and matches the directory
+- [ ] Description opens with a concrete action or trigger, not a category
 - [ ] Description has explicit "Use when..." triggers
 - [ ] Description has "Do NOT use when..." if needed
 - [ ] SKILL.md has a philosophy/purpose statement

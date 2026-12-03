@@ -6,6 +6,29 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 
 ## [Unreleased]
 
+## [2.0.3] — 2026-12-03
+
+### Changed
+
+- **Hook:** if one directory holds several routers, the first still wins, and the
+  injected context now names the ignored ones so a stray router does not go unnoticed.
+- **`plan`** has the philosophy line and anti-patterns section `AGENTS.md` asks for.
+  Measured again: triggers 3/3, every task has a command and a "done when", waits
+  for approval. **`tdd`** no longer states the commit rule twice.
+- **Contributor guidance** (`AGENTS.md`, `/write-skill`): a description opens with a
+  concrete action or trigger, not an abstract category. The two skills that opened
+  with one (`devops`, `new-feature`) did not trigger until rewritten.
+
+### Fixed
+
+- `examples/run.sh` no longer allows `python3 *` in `new-feature` runs, which let a
+  run execute arbitrary code on the measuring machine; it allows `python3 todo.py`.
+- Stale references: the tested Claude Code version, per-session cost, a template
+  footer that does not exist, and old review labels in `tests/hook-test.sh`.
+- CI ran twice per pull request (push and pull_request); push now only runs on `main`.
+- `examples/README.md` notes that every "with" run had the hook's fallback list in
+  context, so trigger rates in a project with its own router can differ.
+
 ## [2.0.2] — 2026-12-03
 
 ### Fixed
