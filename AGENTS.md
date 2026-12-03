@@ -9,7 +9,7 @@ This file is the source of truth for agent work in this repository.
 - **Stack-agnostic.** Skills must work for any project (FastAPI, Rails, Next.js, Rust CLI, anything). If a skill references one stack, generalise it.
 - **Methodology only.** Concrete agent playbooks, project-specific prompts, and file-scoped instructions belong in consuming projects, not here.
 - **One skill = one job.** No skill should overlap with another. If two skills both match a request, the descriptions are wrong.
-- **Behavior over prose.** Skills exist to change agent behavior. If a skill doesn't measurably change what the agent does, delete it.
+- **Behavior over prose.** Skills exist to change agent behavior. If a skill doesn't measurably change what the agent does, delete it. A fixed output structure counts as a change, but say so: the README lists such skills separately from those that change what the agent finds or does.
 
 ## Repository layout
 
