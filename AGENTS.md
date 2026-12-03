@@ -14,10 +14,11 @@ This file is the source of truth for agent work in this repository.
 ## Repository layout
 
 - `skills/` — methodology skills (one folder per skill, each containing `SKILL.md` + optional `references/`)
+- `.claude/skills/write-skill/` — contributor tool for adding a skill here; not shipped
 - `skills/using-template/` — router skill template + `NEW-PROJECT-TODO.md` checklist consumers use to adopt the plugin
 - `.claude-plugin/` — Claude Code plugin manifest + marketplace
 - `hooks/` — `session-start` (bash), `run-hook.cmd` (polyglot wrapper so it also runs under Git Bash on Windows), `hooks.json` (registration)
-- `tests/hook-test.sh` — tests for the SessionStart hook (bash + python3); run by `.github/workflows/hook-test.yml` on Ubuntu and macOS
+- `tests/hook-test.sh` — tests for the SessionStart hook (bash + python3); run by `.github/workflows/hook-test.yml` on Ubuntu, macOS and Windows
 - `examples/` — before/after transcripts showing each skill's behaviour change, plus the demo project they run against
 - `README.md` — installation + usage docs
 - `CHANGELOG.md` — releases
@@ -25,7 +26,7 @@ This file is the source of truth for agent work in this repository.
 
 ## Adding or modifying a skill
 
-1. Use the `/write-skill` skill (it ships in `skills/write-skill/`).
+1. Use the `/write-skill` skill. It is a project skill of this repo (`.claude/skills/write-skill/`), not shipped with the plugin.
 2. Frontmatter must include:
    - `name` — kebab-case, matches the folder name
    - `description` — one paragraph. The first sentence is what the agent sees during skill selection. Include concrete trigger phrases the user might say. Include "Do NOT use for X" if there's a close alternative.
@@ -45,7 +46,7 @@ This file is the source of truth for agent work in this repository.
 
 ## Acceptance test
 
-After changing the hook or the router template: open a clean Claude Code session, send `"plan a new feature for me"`, and confirm the `plan` skill auto-triggers (`/workflow-skills:plan`; Claude Code namespaces plugin skills) and the user is asked clarifying questions before any code is written.
+After changing the hook or the router template: open a clean Claude Code session, send `"plan a new feature for me: todos should support due dates"` against `examples/demo-project/`, and confirm the `plan` skill auto-triggers (`/workflow-skills:plan`; Claude Code namespaces plugin skills) and the user is asked clarifying questions before any code is written.
 
 ## What not to add
 

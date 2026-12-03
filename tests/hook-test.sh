@@ -69,6 +69,7 @@ ctx=$(run_hook "${empty}" CLAUDE_PLUGIN_ROOT=x | get_context) \
 expect_contains "fallback names the skills" "${ctx}" "Available skills:"
 expect_contains "fallback points at .claude/skills" "${ctx}" ".claude/skills/using-<project>/"
 expect_not_contains "fallback no longer lists verify" "${ctx}" "/verify"
+expect_not_contains "fallback no longer lists write-skill" "${ctx}" "/write-skill"
 
 # --- 2. Router lookup -------------------------------------------------------
 proj="${TMP}/proj"

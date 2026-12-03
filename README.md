@@ -6,7 +6,7 @@ A Claude Code plugin. A SessionStart hook injects your project's router into eve
 
 ## What's in the box
 
-- **13 skills** (in `skills/`):
+- **12 skills** (in `skills/`):
   - `plan` — bite-sized implementation plan before any code
   - `tdd` — red-green-refactor
   - `review` — structured correctness + coverage + conventions review
@@ -19,7 +19,6 @@ A Claude Code plugin. A SessionStart hook injects your project's router into eve
   - `handoff` — structured handoff document
   - `zoom-out` — architecture health review
   - `devops` — safely change infrastructure/CI/CD/deployment
-  - `write-skill` — author a new skill following these conventions
 - **`using-template`** — a router skill template. Copy it into your project as `.claude/skills/using-<project>/` and fill in the routing table.
 - **Claude Code plugin manifest and marketplace** (`.claude-plugin/`).
 - **SessionStart hook** (`hooks/session-start` + `hooks/run-hook.cmd`) that injects the router into the agent's context.
@@ -109,20 +108,7 @@ Breaking changes (skill renames, removed skills) get a major version bump. New s
 
 ## Adding a skill
 
-Use the `/write-skill` skill (yes, the plugin ships a skill for authoring skills). Each skill is `skills/<name>/SKILL.md` with YAML frontmatter:
-
-```markdown
----
-name: <name>
-description: One-paragraph description. The first sentence is what the agent sees when deciding whether to invoke. Include concrete trigger phrases the user might say.
----
-
-## What this skill does
-
-(body of the skill — markdown)
-```
-
-See `skills/write-skill/SKILL.md` for the conventions.
+To add a skill to this plugin, open a Claude Code session in this repo and use `/write-skill`. It is a project skill of this repo (`.claude/skills/write-skill/`), not part of the plugin: its steps (README list, CHANGELOG, version bump, transcript) only apply here. The conventions are in [AGENTS.md](AGENTS.md).
 
 ## Contributing
 

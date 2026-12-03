@@ -6,6 +6,27 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 
 ## [Unreleased]
 
+## [2.0.0] — 2026-12-03
+
+### Removed
+
+- **`write-skill` is no longer shipped with the plugin.** It moved to
+  `.claude/skills/write-skill/`, a project skill of this repo. Its steps (README skill
+  list, CHANGELOG entry, version bump) are this repo's rules, and in a consuming project
+  they are wrong: in a measured run the agent loaded it and then had to discard them
+  ("Those apply to the skills plugin's own repo, not to this project"). Contributors
+  still get `/write-skill` when they open a session here. Consumers lose
+  `/workflow-skills:write-skill`, hence the major version. 12 skills remain.
+
+### Changed
+
+- `write-skill`'s checklist now asks for before/after runs in `examples/`, the rule
+  `verify` was removed under in 1.0.0.
+- **The acceptance test in `AGENTS.md` names a feature.** "plan a new feature for me"
+  gives the agent nothing to plan, so it asks which feature instead of loading `plan`:
+  0 of 3 runs on 1.0.2 triggered the skill. With "…: todos should support due dates"
+  it triggered 3 of 3.
+
 ## [1.0.2] — 2026-12-03
 
 ### Fixed
