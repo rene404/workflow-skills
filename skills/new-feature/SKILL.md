@@ -1,6 +1,6 @@
 ---
 name: new-feature
-description: Full feature workflow orchestrating requirements clarification → implementation plan → TDD implementation → verification → code review. Use when the user wants to build a complete feature end-to-end and wants structured guidance through all phases. Do NOT use for small isolated changes — use /tdd or /plan directly instead.
+description: Use when the user asks to build a whole feature from a short request — "build X end to end", "implement this feature", "take this from idea to PR" — and no confirmed requirements or plan exist yet. Runs clarify → design (optional) → plan → TDD → verify → review, and stops for the user after clarifying and after planning. Do NOT use for a small isolated change or when a confirmed plan already exists — use /tdd or /plan directly.
 ---
 
 ## Philosophy
@@ -12,6 +12,11 @@ tested, verified, and reviewed — in that order.
 
 Each phase must complete before the next begins. Do not skip phases.
 
+A gate that needs the user ends your turn. Present what the user has to confirm and
+stop; their next message is the answer. Do not assume answers and carry on, not even
+in a one-shot or non-interactive session: ending the turn is how you wait, and
+assumed requirements are the ones this workflow exists to catch.
+
 ---
 
 ### Phase 1 — Clarify (use `/clarify-requirements`)
@@ -21,7 +26,7 @@ Before any design or code:
 - Confirm scope, constraints, and success criteria with the user.
 - Read `CONTEXT.md`, if the project has one, and the relevant source files.
 
-**Gate:** User has confirmed the requirements summary. → Proceed to Phase 2.
+**Gate:** User has confirmed the requirements summary. Until then, write no code, not even an unrelated fix you noticed: report it and ask. → Proceed to Phase 2.
 
 ---
 
@@ -92,7 +97,7 @@ Execute the plan task by task using red-green-refactor:
 
 ## Shortcuts
 
-If requirements are already clear: start at Phase 2.
+If the user has already confirmed the requirements (in this conversation, or in a written spec they point to): start at Phase 2.
 If the architecture is already decided: skip Phase 2.
 If a plan already exists: start at Phase 4.
 If only verification and review remain: start at Phase 5.

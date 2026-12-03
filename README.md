@@ -14,7 +14,7 @@ A Claude Code plugin. A SessionStart hook injects your project's router into eve
   - `diagnose` — systematic debugging loop: reproduce and watch it fail before naming a cause
   - `clarify-requirements` — requirements clarification with open questions, no suggested answers
   - `harden-plan` — stress-test a plan against project docs + create ADRs; asks instead of rewriting the plan itself
-  - `new-feature` — full end-to-end orchestration (clarify → design → plan → build)
+  - `new-feature` — full end-to-end orchestration (clarify → design → plan → build); stops for your answers before writing code
   - `devops` — safely change infrastructure/CI/CD/deployment: how to verify the change and how to roll it back. Triggers reliably when asked to change a CI workflow, less often on a question ("what do I change?")
 
   These find the same things the agent finds without them; they add a fixed structure to the output:

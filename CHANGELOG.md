@@ -6,6 +6,24 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 
 ## [Unreleased]
 
+## [2.0.2] — 2026-12-03
+
+### Fixed
+
+- **`new-feature` stops for the user before writing code.** Measured with edits allowed
+  and a second turn, it triggered in 2/3 runs (otherwise `tdd` was picked), and in 1 of
+  those 2 it wrote code before the user answered ("since I couldn't stop to check"). Its
+  description now leads with when to use it; the skill says a gate that needs the user
+  ends the turn, even in a non-interactive session, and allows no code before the
+  requirements are confirmed. `tdd`'s description points a whole-feature request with
+  open requirements to `/new-feature`. Measured again: triggers 5/6, and 5/5 stop with
+  no code written; `tdd` still triggers 3/3 on its own prompt.
+
+### Changed
+
+- `examples/run.sh` runs `new-feature` over two turns with edits allowed;
+  `examples/transcript.py` renders an optional second user message.
+
 ## [2.0.1] — 2026-12-03
 
 ### Fixed
