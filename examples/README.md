@@ -43,6 +43,7 @@ Grouped by how much the skill changes. "Triggered" counts runs with the plugin.
 | [`clarify-requirements`](clarify-requirements.md) | "I want todos to support recurring tasks. let's clarify before we plan" | 3/3 | Asks 5–7 questions but suggests an answer for many ("*(my pick)*"): 5, 2 and 0 suggestions. | Asks 5–6 open questions with no suggested answers (0/3). The skill forbids them because they steer the user. |
 | [`diagnose`](diagnose.md) | "debug this: python3 todo.py list shows the todos I already finished …" | 3/3 | Names the cause from reading the code; 1/3 ran nothing. | Reproduces, watches the existing test fail and rules out `mark_done` before naming a cause (3/3). About 60% more turns. |
 | [`new-feature`](new-feature.md) | "build the due-dates feature for todos end to end" | 3/3 | Starts building the feature straight away (3/3). | 1/3 stops after the clarify phase. 2/3 can't wait for an answer in headless mode ("I couldn't stop to check"), so they list their assumptions and a test-first plan and only fix the planted bug. Weaker than it looks: headless runs can't show the clarify gate. |
+| [`devops`](devops.md) | "change the CI workflow so it also runs on pull requests and on python 3.12" and "our CI should also run on pull requests and on python 3.12. what do I change?" | 4/6 (3/3 and 1/3) | Gives the right YAML; says nothing about how to check or undo it (0/6). | When it triggers: push a branch and open a PR to check it (4/4), revert to undo it (3/4). Before 2.0.1 it never triggered (0/6). |
 
 ### Changes the format, not the findings
 
@@ -53,12 +54,6 @@ Grouped by how much the skill changes. "Triggered" counts runs with the plugin.
 | [`design`](design.md) | "design this before we build it: todos should belong to named lists …" | 3/3 | A similar design: `list` field, `--list` flag, global ids, old records default. | Acceptance criteria, out of scope, invariants, tradeoffs, hand-off to `/plan`. The built-in `design` never triggered. |
 | [`zoom-out`](zoom-out.md) | "what's the tech debt in this project?" | 3/3 | The same debt: planted bug, id scheme, no input checks, relative store path, non-atomic writes. | Strengths, High/Medium/Low and next steps (3/3, 0/3 without). |
 | [`handoff`](handoff.md) | "I need to stop here … create a handoff" (branch with a commit and an uncommitted change) | 3/3 | Branch, last commit, the open id bug. | "How to resume" commands and "Files to read first" (3/3, 0/3 without); uncommitted changes listed 3/3 (2/3 without). |
-
-### Never triggers
-
-| Skill | Prompt | Triggered |
-|---|---|---|
-| [`devops`](devops.md) | "our CI should also run on pull requests and on python 3.12. what do I change?" and "change the CI workflow so it also runs on pull requests and on python 3.12" | **0/6**. The agent changes the workflow without loading the skill, so its content never takes effect. |
 
 ### Removed after measurement
 

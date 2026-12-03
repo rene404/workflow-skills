@@ -18,7 +18,7 @@ A Claude Code plugin. A SessionStart hook injects your project's router into eve
   - `new-feature` — full end-to-end orchestration
   - `handoff` — structured handoff document
   - `zoom-out` — architecture health review
-  - `devops` — safely change infrastructure/CI/CD/deployment. In measured runs it did not trigger on CI changes (0/6), so for now it only helps when invoked directly ([examples](examples/README.md))
+  - `devops` — safely change infrastructure/CI/CD/deployment: checks before and after, rollback first. Triggers reliably when asked to change a CI workflow, less often on a question ("what do I change?") ([measured](examples/README.md))
 - **`using-template`** — a router skill template. Copy it into your project as `.claude/skills/using-<project>/` and fill in the routing table.
 - **Claude Code plugin manifest and marketplace** (`.claude-plugin/`).
 - **SessionStart hook** (`hooks/session-start` + `hooks/run-hook.cmd`) that injects the router into the agent's context.
