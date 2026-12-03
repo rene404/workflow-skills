@@ -1,6 +1,6 @@
 ---
 name: devops
-description: Methodology for safely changing infrastructure, CI/CD pipelines, container configuration, environment/secrets setup, and deployment rollout. The worked examples use Docker Compose and GitHub Actions; the procedure applies to any container runtime or CI provider. Use when the user is modifying compose files, Dockerfiles, CI workflow definitions, environment variables, deployment scripts, or asking about rollout strategy. Do NOT use for application code changes — use /plan + /tdd for those.
+description: Use before changing a CI workflow, a Dockerfile or compose file, environment variables or secrets, or a deployment: it gives the checks to run before and after the change and the rollback to define first. Triggers include "change the CI pipeline", "add a job to GitHub Actions", "run the tests on another version", "update the Dockerfile", "add an env var", "how do we deploy/roll this out?". The worked examples use Docker Compose and GitHub Actions; the procedure applies to any CI provider or container runtime. Do NOT use for application code changes — use /plan + /tdd for those.
 ---
 
 ## Philosophy

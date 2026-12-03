@@ -6,6 +6,18 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 
 ## [Unreleased]
 
+## [2.0.1] — 2026-12-03
+
+### Fixed
+
+- **`devops` now triggers.** Its description started with an abstract summary
+  ("Methodology for safely changing infrastructure…") and it never triggered on a CI
+  change (0/6 runs). The new description leads with when to use it and lists concrete
+  phrases. Measured again: it triggers in 4/6 runs (3/3 when asked to change the
+  workflow, 1/3 when asked what to change). When it triggers, the answer says how to
+  verify the change (push a branch, open a PR) in 4/4 runs and how to undo it in 3/4;
+  without the plugin, 0/6.
+
 ## [2.0.0] — 2026-12-03
 
 ### Removed

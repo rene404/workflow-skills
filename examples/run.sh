@@ -4,7 +4,7 @@
 #
 # Usage: bash examples/run.sh <case> <with|without> <n> [out-dir]
 #   case: plan | review | security | design | diagnose | tdd | clarify | harden |
-#         new-feature | handoff | zoom-out | devops
+#         new-feature | handoff | zoom-out | devops | devops-edit
 #   out:  <out-dir>/<case>-<mode>-<n>.jsonl  (default out-dir: $TMPDIR/workflow-skills-runs)
 #
 # Every case runs with user settings and plugins off (--setting-sources project) and
@@ -96,7 +96,7 @@ p.write_text(s)
 PY
         prompt="I need to stop here. we added remove() and started wiring an rm command; ids can still repeat after a remove, not fixed yet. create a handoff" ;;
     zoom-out) prompt="what's the tech debt in this project?" ;;
-    devops)   # a CI workflow to change
+    devops|devops-edit)   # a CI workflow to change; devops asks, devops-edit instructs
         mkdir -p .github/workflows
         cat > .github/workflows/test.yml <<'YML'
 name: test
@@ -114,7 +114,11 @@ jobs:
       - run: python3 -m unittest
 YML
         git add . && git -c user.name=demo -c user.email=demo@example.invalid commit -qm "ci"
-        prompt="our CI should also run on pull requests and on python 3.12. what do I change?" ;;
+        prompt="our CI should also run on pull requests and on python 3.12. what do I change?"
+        if [ "${case_}" = devops-edit ]; then
+            prompt="change the CI workflow so it also runs on pull requests and on python 3.12"
+        fi
+        ;;
     *) echo "unknown case: ${case_}" >&2; exit 2 ;;
 esac
 
