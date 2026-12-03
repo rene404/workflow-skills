@@ -6,6 +6,24 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 
 ## [Unreleased]
 
+## [1.0.1] — 2026-12-03
+
+### Fixed
+
+- **`tdd` still ordered a commit.** Its verification gate ended with "Commit the slice.",
+  contradicting the 0.3.0 fix three sections earlier and Claude Code's rule against
+  unrequested commits. It now ends at "ready to commit", like the rest of the skill.
+- **`new-feature` reintroduced horizontal test tasks.** Phase 3 asked for "test tasks for
+  every behaviour change", the slicing `plan` dropped in 0.3.0. Every task now carries
+  its own test, matching `plan` and `tdd`.
+- **`harden-plan` excluded itself from its own chain.** Its description said "Do NOT use
+  before a plan exists", but every chain (hook fallback, router template, `new-feature`)
+  runs it after `/design` and before `/plan`. It now applies to a design or a plan.
+- **`devops` rollback could discard work.** `git checkout -- docker-compose.yml` throws
+  away uncommitted edits without asking; it is now `git revert`, or ask first. "Rollback
+  code: always fast, always safe" is qualified: not once new code has written data the
+  old code cannot read.
+
 ## [1.0.0] — 2026-11-16
 
 Claude Code only, and one skill fewer. Both are breaking, hence the major version.
