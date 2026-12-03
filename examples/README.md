@@ -17,8 +17,11 @@ paths and the username were replaced.
   `ls`. No edits, so a run cannot "solve" its way past the question.
 - 3 runs per skill and mode, 12 turns at most. Each transcript file shows run 1 of each
   mode; the tables count all of them. `plan.md` is the original single run from 2026-11-16.
-- All tools are read-only except in `tdd`, whose subject is the order of test and code.
+- All tools are read-only except in `tdd`, whose subject is the order of test and code,
+  and `new-feature`, whose subject is whether code comes before the user's answer.
   A run that hits the 12-turn limit stops mid-cycle; that is the setup's limit, not a result.
+- `new-feature` runs two turns: the request, then the same session resumed with the
+  user's answers (`--resume`), up to 20 turns each.
 
 To reproduce:
 
@@ -42,7 +45,7 @@ Grouped by how much the skill changes. "Triggered" counts runs with the plugin.
 | [`harden-plan`](harden-plan.md) | "harden the plan in PLAN.md" (plan contradicts `CONTEXT.md`) | 3/3 | Finds the contradictions, then **rewrites the plan itself** and tries to save it (3/3), deciding the open questions on its own. | Finds the same contradictions, writes nothing, and asks one question at a time (0/3 rewrites). |
 | [`clarify-requirements`](clarify-requirements.md) | "I want todos to support recurring tasks. let's clarify before we plan" | 3/3 | Asks 5–7 questions but suggests an answer for many ("*(my pick)*"): 5, 2 and 0 suggestions. | Asks 5–6 open questions with no suggested answers (0/3). The skill forbids them because they steer the user. |
 | [`diagnose`](diagnose.md) | "debug this: python3 todo.py list shows the todos I already finished …" | 3/3 | Names the cause from reading the code; 1/3 ran nothing. | Reproduces, watches the existing test fail and rules out `mark_done` before naming a cause (3/3). About 60% more turns. |
-| [`new-feature`](new-feature.md) | "build the due-dates feature for todos end to end" | 3/3 | Starts building the feature straight away (3/3). | 1/3 stops after the clarify phase. 2/3 can't wait for an answer in headless mode ("I couldn't stop to check"), so they list their assumptions and a test-first plan and only fix the planted bug. Weaker than it looks: headless runs can't show the clarify gate. |
+| [`new-feature`](new-feature.md) | "build the due-dates feature for todos end to end", then the answers and "Go ahead." Two turns, edits allowed. | 5/6 | Builds the whole feature in the first turn, on its own assumptions (3/3). | Asks and stops in the first turn with no code written (5/5 that triggered). After the answers, 3/5 present a plan and wait for approval; 2/5 take "Go ahead" as approval and build. Before 2.0.2 it triggered 2/3 with edits allowed, lost to `tdd` otherwise, and still wrote code before the answer in 1 of the 2 runs. |
 | [`devops`](devops.md) | "change the CI workflow so it also runs on pull requests and on python 3.12" and "our CI should also run on pull requests and on python 3.12. what do I change?" | 4/6 (3/3 and 1/3) | Gives the right YAML; says nothing about how to check or undo it (0/6). | When it triggers: push a branch and open a PR to check it (4/4), revert to undo it (3/4). Before 2.0.1 it never triggered (0/6). |
 
 ### Changes the format, not the findings
@@ -73,8 +76,8 @@ the same issues.
 
 ### What the numbers can't tell you
 
-Three runs per mode on a 45-line project, in headless mode, where the agent cannot wait
-for an answer. On larger code, `review` and
+Three runs per mode on a 45-line project, in headless mode: apart from `new-feature`,
+no run gets a second user message. On larger code, `review` and
 `security-review` might find different things with and without the plugin; here they
 didn't. The checks behind the counts are text matches, and one pair per skill was read
 in full.
