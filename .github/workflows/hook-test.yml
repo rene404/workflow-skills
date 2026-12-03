@@ -21,6 +21,11 @@ jobs:
       run:
         shell: bash
     steps:
+      # Check out the way a Windows user's git would: Git for Windows defaults
+      # to core.autocrlf=true. .gitattributes must keep the bash files LF.
+      - name: Use Git for Windows' default line endings
+        if: runner.os == 'Windows'
+        run: git config --global core.autocrlf true
       - uses: actions/checkout@v4
       - name: Run hook tests
         # /bin first so `bash` is the system bash (3.2 on macOS), not Homebrew's.

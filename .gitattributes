@@ -1,0 +1,8 @@
+# bash reads these files, and a CR at a line end breaks it: the hook then emits
+# nothing and the router is silently lost. Git for Windows defaults to
+# core.autocrlf=true, which would check them out with CRLF, so pin LF.
+# run-hook.cmd too: bash parses it on Unix and under Git Bash, and cmd.exe
+# runs it fine with LF (tested in CI).
+hooks/session-start text eol=lf
+hooks/run-hook.cmd  text eol=lf
+*.sh                text eol=lf
