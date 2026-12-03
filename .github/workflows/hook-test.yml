@@ -10,10 +10,16 @@ permissions:
 jobs:
   hook-test:
     strategy:
+      fail-fast: false
       matrix:
         # macOS ships bash 3.2, Ubuntu bash 5: the hook must work on both.
-        os: [ubuntu-latest, macos-latest]
+        # Windows: Claude Code runs hooks through Git Bash; run-hook.cmd also
+        # has a cmd.exe branch, tested separately below.
+        os: [ubuntu-latest, macos-latest, windows-latest]
     runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v4
       - name: Run hook tests
@@ -22,3 +28,11 @@ jobs:
           export PATH="/bin:/usr/bin:$PATH"
           bash --version | head -1
           bash tests/hook-test.sh
+      - name: Run hook through cmd.exe
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: |
+          set CLAUDE_PLUGIN_ROOT=%CD%
+          call hooks\run-hook.cmd session-start > "%RUNNER_TEMP%\hook.json"
+          if errorlevel 1 exit /b 1
+          python -c "import json,sys; d=json.load(open(sys.argv[1])); assert d['hookSpecificOutput']['hookEventName']=='SessionStart'; print('ok: cmd.exe branch emits valid SessionStart JSON')" "%RUNNER_TEMP%\hook.json"
