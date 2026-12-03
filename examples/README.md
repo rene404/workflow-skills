@@ -47,6 +47,11 @@ Grouped by how much the skill changes. "Triggered" counts runs with the plugin.
 
 ### Changes the format, not the findings
 
+These skills ship because a fixed structure is itself observable and useful when the
+output is read by someone else (a reviewer, the next session). They do not make the
+agent find more on this project; if that matters to you, Claude Code without them finds
+the same issues.
+
 | Skill | Prompt | Triggered | What is the same | What the skill adds |
 |---|---|---|---|---|
 | [`review`](review.md) | "review the diff" | 3/3 | The same issues: delete-by-position, id reuse, missing tests, the planted bug. | Verdict, High/Medium/Low, suggested tests. **Displaces the built-in `code-review`**, which triggered in 2/3 runs without the plugin and 0/3 with it. |

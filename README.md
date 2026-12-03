@@ -6,19 +6,23 @@ A Claude Code plugin. A SessionStart hook injects your project's router into eve
 
 ## What's in the box
 
-- **12 skills** (in `skills/`):
-  - `plan` — bite-sized implementation plan before any code
-  - `tdd` — red-green-refactor
-  - `review` — structured correctness + coverage + conventions review. Once installed, it is picked instead of Claude Code's built-in `code-review`; both find the same issues, `review` adds a verdict and severity levels ([measured](examples/README.md))
-  - `security-review` — deep security audit (secrets, auth, injection, path traversal)
-  - `diagnose` — systematic debugging loop
-  - `design` — minimal technical design before planning
-  - `clarify-requirements` — requirements clarification
-  - `harden-plan` — stress-test a plan against project docs + create ADRs
-  - `new-feature` — full end-to-end orchestration
-  - `handoff` — structured handoff document
-  - `zoom-out` — architecture health review
-  - `devops` — safely change infrastructure/CI/CD/deployment: checks before and after, rollback first. Triggers reliably when asked to change a CI workflow, less often on a question ("what do I change?") ([measured](examples/README.md))
+- **12 skills** (in `skills/`), each measured with and without the plugin ([results and transcripts](examples/README.md)).
+
+  These change what the agent does:
+  - `plan` — bite-sized implementation plan before any code; every task gets its own test, command and "done when"
+  - `tdd` — red-green-refactor in small cycles instead of all tests first, then all code
+  - `diagnose` — systematic debugging loop: reproduce and watch it fail before naming a cause
+  - `clarify-requirements` — requirements clarification with open questions, no suggested answers
+  - `harden-plan` — stress-test a plan against project docs + create ADRs; asks instead of rewriting the plan itself
+  - `new-feature` — full end-to-end orchestration (clarify → design → plan → build)
+  - `devops` — safely change infrastructure/CI/CD/deployment: how to verify the change and how to roll it back. Triggers reliably when asked to change a CI workflow, less often on a question ("what do I change?")
+
+  These find the same things the agent finds without them; they add a fixed structure to the output:
+  - `review` — verdict, High/Medium/Low, suggested tests. Once installed, it is picked instead of Claude Code's built-in `code-review`
+  - `security-review` — severity per finding and tests to add
+  - `design` — acceptance criteria, out of scope, invariants, tradeoffs, hand-off to `/plan`
+  - `zoom-out` — architecture health review with strengths, severity levels and next steps
+  - `handoff` — handoff document with commands to resume and files to read first
 - **`using-template`** — a router skill template. Copy it into your project as `.claude/skills/using-<project>/` and fill in the routing table.
 - **Claude Code plugin manifest and marketplace** (`.claude-plugin/`).
 - **SessionStart hook** (`hooks/session-start` + `hooks/run-hook.cmd`) that injects the router into the agent's context.
