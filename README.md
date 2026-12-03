@@ -96,10 +96,10 @@ This pattern is borrowed from [obra/superpowers](https://github.com/obra/superpo
 
 ## Versioning
 
-Tagged releases. To pin to a tag, add the marketplace at that ref:
+Tagged releases ([list of tags](https://github.com/rene404/workflow-skills/tags)). To pin to one, add the marketplace at that ref, for example the latest:
 
 ```sh
-claude plugin marketplace add 'rene404/workflow-skills#v1.0.0'
+claude plugin marketplace add 'rene404/workflow-skills#v1.0.2'
 claude plugin install workflow-skills@workflow-skills
 ```
 
