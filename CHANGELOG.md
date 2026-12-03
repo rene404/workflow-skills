@@ -6,6 +6,20 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 
 ## [Unreleased]
 
+### Fixed
+
+- **The hook did nothing on Windows with Git's default settings.** Git for Windows
+  defaults to `core.autocrlf=true`, which checked out `hooks/session-start` and
+  `hooks/run-hook.cmd` with CRLF. bash then failed on every line, the hook printed
+  nothing and exited 0, and the router was lost without an error. A `.gitattributes`
+  now pins LF for the bash files.
+
+### Added
+
+- CI runs the hook tests on `windows-latest` under Git Bash, checked out with
+  `core.autocrlf=true`, and runs `run-hook.cmd` once through `cmd.exe`. Windows support
+  was claimed in the README but had never been tested.
+
 ## [1.0.1] — 2026-12-03
 
 ### Fixed
