@@ -9,7 +9,7 @@ A Claude Code plugin. A SessionStart hook injects your project's router into eve
 - **12 skills** (in `skills/`):
   - `plan` — bite-sized implementation plan before any code
   - `tdd` — red-green-refactor
-  - `review` — structured correctness + coverage + conventions review
+  - `review` — structured correctness + coverage + conventions review. Once installed, it is picked instead of Claude Code's built-in `code-review`; both find the same issues, `review` adds a verdict and severity levels ([measured](examples/README.md))
   - `security-review` — deep security audit (secrets, auth, injection, path traversal)
   - `diagnose` — systematic debugging loop
   - `design` — minimal technical design before planning
