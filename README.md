@@ -18,7 +18,7 @@ A Claude Code plugin. A SessionStart hook injects your project's router into eve
   - `new-feature` — full end-to-end orchestration
   - `handoff` — structured handoff document
   - `zoom-out` — architecture health review
-  - `devops` — safely change infrastructure/CI/CD/deployment
+  - `devops` — safely change infrastructure/CI/CD/deployment. In measured runs it did not trigger on CI changes (0/6), so for now it only helps when invoked directly ([examples](examples/README.md))
 - **`using-template`** — a router skill template. Copy it into your project as `.claude/skills/using-<project>/` and fill in the routing table.
 - **Claude Code plugin manifest and marketplace** (`.claude-plugin/`).
 - **SessionStart hook** (`hooks/session-start` + `hooks/run-hook.cmd`) that injects the router into the agent's context.
@@ -95,10 +95,10 @@ This pattern is borrowed from [obra/superpowers](https://github.com/obra/superpo
 
 ## Versioning
 
-Tagged releases ([list of tags](https://github.com/rene404/workflow-skills/tags)). To pin to one, add the marketplace at that ref, for example the latest:
+Tagged releases ([list of tags](https://github.com/rene404/workflow-skills/tags)). To pin to one, add the marketplace at that ref:
 
 ```sh
-claude plugin marketplace add 'rene404/workflow-skills#v1.0.2'
+claude plugin marketplace add 'rene404/workflow-skills#<tag>'   # e.g. #v2.0.0
 claude plugin install workflow-skills@workflow-skills
 ```
 

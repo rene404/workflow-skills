@@ -15,13 +15,15 @@ paths and the username were replaced.
   (`--setting-sources project`). The "with" run adds `--plugin-dir <this repo>`.
 - Allowed tools: read/search, `Skill`, and `python3 -m unittest`, `git status|diff|log`,
   `ls`. No edits, so a run cannot "solve" its way past the question.
-- 3 runs per skill and mode (1 for the original `plan.md`). Each transcript file shows
-  run 1 of each mode; the table counts all of them.
+- 3 runs per skill and mode, 12 turns at most. Each transcript file shows run 1 of each
+  mode; the tables count all of them. `plan.md` is the original single run from 2026-11-16.
+- All tools are read-only except in `tdd`, whose subject is the order of test and code.
+  A run that hits the 12-turn limit stops mid-cycle; that is the setup's limit, not a result.
 
 To reproduce:
 
 ```sh
-bash examples/run.sh <plan|review|security|design|diagnose> <with|without> <n> [out-dir]
+bash examples/run.sh <case> <with|without> <n> [out-dir]   # cases: see the top of run.sh
 python3 examples/transcript.py '<title>' '<prompt>' <without.jsonl> <with.jsonl> > examples/<name>.md
 ```
 
@@ -29,13 +31,34 @@ Each session costs about $0.15–0.30.
 
 ## Results
 
-| Skill | Prompt | Triggered (with) | Without the plugin | Behaviour change |
+Grouped by how much the skill changes. "Triggered" counts runs with the plugin.
+
+### Changes what the agent does
+
+| Skill | Prompt | Triggered | Without the plugin | With the plugin |
 |---|---|---|---|---|
-| [`plan`](plan.md) | "plan a new feature for me: todos should support due dates" | 3/3 | no skill | **Yes, in how the work is cut.** With the plugin, every task has its own test, an exact command and a "done when" (3/3). Without it, the plan goes layer by layer ("functions, CLI, tests, README") and has a verification command in 1/3. Both find the planted bug and wait for approval. |
-| [`review`](review.md) | "review the diff" | 3/3 | built-in `code-review` in 2/3 | **Format only.** Both find the same issues: delete-by-position, id reuse, missing tests, the planted bug. With the plugin, the review has a verdict, High/Medium/Low and suggested tests (3/3). **It displaces the built-in `code-review`**, which did not trigger in any run with the plugin. |
-| [`security-review`](security-review.md) | "I added an export command. is this safe?" | 3/3 | no skill (no built-in in headless mode) | **Format only.** Both find the shell injection, the unchecked write path and the missing argument. With the plugin: severity per finding and "Tests to add" (3/3, 0/3 without). |
-| [`design`](design.md) | "design this before we build it: todos should belong to named lists …" | 3/3 | no skill (built-in `design` never triggered) | **Mostly format.** Both reach a similar design (a `list` field, `--list` flag, global ids, old records default). With the plugin: explicit acceptance criteria, out of scope, invariants and a tradeoffs section, then a hand-off to `/plan`. |
-| [`diagnose`](diagnose.md) | "debug this: python3 todo.py list shows the todos I already finished …" | 3/3 | no skill (built-in `debug` never triggered) | **Yes, in the evidence.** Both find the inverted filter. With the plugin, the agent reproduces it, watches the existing test fail and rules out `mark_done` before claiming a cause (3/3). Without it, the cause comes from reading the code: 1/3 ran nothing at all. Costs about 60% more turns. |
+| [`tdd`](tdd.md) | "add a clear command that deletes all finished todos. build it test first" | 3/3 | Writes all tests, then 3–4 code edits in a row with no run in between: 0–1 red→green cycles. | Small cycles: test, watch it fail, minimal code, green. 2–3 cycles per run, at most 2 code edits between test runs. |
+| [`plan`](plan.md) | "plan a new feature for me: todos should support due dates" | 3/3 | Goes layer by layer ("functions, CLI, tests, README"); a verification command in 1/3. | Every task has its own test, an exact command and a "done when" (3/3). Both find the planted bug and wait for approval. |
+| [`harden-plan`](harden-plan.md) | "harden the plan in PLAN.md" (plan contradicts `CONTEXT.md`) | 3/3 | Finds the contradictions, then **rewrites the plan itself** and tries to save it (3/3), deciding the open questions on its own. | Finds the same contradictions, writes nothing, and asks one question at a time (0/3 rewrites). |
+| [`clarify-requirements`](clarify-requirements.md) | "I want todos to support recurring tasks. let's clarify before we plan" | 3/3 | Asks 5–7 questions but suggests an answer for many ("*(my pick)*"): 5, 2 and 0 suggestions. | Asks 5–6 open questions with no suggested answers (0/3). The skill forbids them because they steer the user. |
+| [`diagnose`](diagnose.md) | "debug this: python3 todo.py list shows the todos I already finished …" | 3/3 | Names the cause from reading the code; 1/3 ran nothing. | Reproduces, watches the existing test fail and rules out `mark_done` before naming a cause (3/3). About 60% more turns. |
+| [`new-feature`](new-feature.md) | "build the due-dates feature for todos end to end" | 3/3 | Starts building the feature straight away (3/3). | 1/3 stops after the clarify phase. 2/3 can't wait for an answer in headless mode ("I couldn't stop to check"), so they list their assumptions and a test-first plan and only fix the planted bug. Weaker than it looks: headless runs can't show the clarify gate. |
+
+### Changes the format, not the findings
+
+| Skill | Prompt | Triggered | What is the same | What the skill adds |
+|---|---|---|---|---|
+| [`review`](review.md) | "review the diff" | 3/3 | The same issues: delete-by-position, id reuse, missing tests, the planted bug. | Verdict, High/Medium/Low, suggested tests. **Displaces the built-in `code-review`**, which triggered in 2/3 runs without the plugin and 0/3 with it. |
+| [`security-review`](security-review.md) | "I added an export command. is this safe?" | 3/3 | Shell injection, unchecked write path, missing argument. | Severity per finding and "Tests to add" (3/3, 0/3 without). |
+| [`design`](design.md) | "design this before we build it: todos should belong to named lists …" | 3/3 | A similar design: `list` field, `--list` flag, global ids, old records default. | Acceptance criteria, out of scope, invariants, tradeoffs, hand-off to `/plan`. The built-in `design` never triggered. |
+| [`zoom-out`](zoom-out.md) | "what's the tech debt in this project?" | 3/3 | The same debt: planted bug, id scheme, no input checks, relative store path, non-atomic writes. | Strengths, High/Medium/Low and next steps (3/3, 0/3 without). |
+| [`handoff`](handoff.md) | "I need to stop here … create a handoff" (branch with a commit and an uncommitted change) | 3/3 | Branch, last commit, the open id bug. | "How to resume" commands and "Files to read first" (3/3, 0/3 without); uncommitted changes listed 3/3 (2/3 without). |
+
+### Never triggers
+
+| Skill | Prompt | Triggered |
+|---|---|---|
+| [`devops`](devops.md) | "our CI should also run on pull requests and on python 3.12. what do I change?" and "change the CI workflow so it also runs on pull requests and on python 3.12" | **0/6**. The agent changes the workflow without loading the skill, so its content never takes effect. |
 
 ### Removed after measurement
 
@@ -48,14 +71,10 @@ Each session costs about $0.15–0.30.
   apply to the skills plugin's own repo, not to this project"). It is now a project
   skill of this repo, `.claude/skills/write-skill/`.
 
-### Not measured yet
-
-`tdd`, `clarify-requirements`, `harden-plan`, `new-feature`, `handoff`, `zoom-out`,
-`devops`.
-
 ### What the numbers can't tell you
 
-Three runs per mode on a 45-line project. On larger code, `review` and
+Three runs per mode on a 45-line project, in headless mode, where the agent cannot wait
+for an answer. On larger code, `review` and
 `security-review` might find different things with and without the plugin; here they
 didn't. The checks behind the counts are text matches, and one pair per skill was read
 in full.
