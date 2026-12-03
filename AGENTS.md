@@ -19,7 +19,7 @@ This file is the source of truth for agent work in this repository.
 - `.claude-plugin/` — Claude Code plugin manifest + marketplace
 - `hooks/` — `session-start` (bash), `run-hook.cmd` (polyglot wrapper so it also runs under Git Bash on Windows), `hooks.json` (registration)
 - `tests/hook-test.sh` — tests for the SessionStart hook (bash + python3); run by `.github/workflows/hook-test.yml` on Ubuntu, macOS and Windows
-- `examples/` — before/after transcripts showing each skill's behaviour change, plus the demo project they run against
+- `examples/` — before/after transcripts showing each skill's behaviour change, the demo project they run against, `run.sh` (one headless session) and `transcript.py` (session → markdown)
 - `README.md` — installation + usage docs
 - `CHANGELOG.md` — releases
 - `LICENSE` — MIT
